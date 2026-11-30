@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bütçe & Harcama Takip Paneli</title>
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="apple-touch-icon" href="icon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="icon.png">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0f172a">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="konteyner">
+    <!-- Üst Başlık -->
+    <header class="ust-bilgi">
+        <div>
+            <h1 id="baslikMetin">Bütçe Takip Paneli</h1>
+            <p id="altBaslikMetin">Gelir ve giderlerini kategorilere göre anlık yönet</p>
+        </div>
+        <div class="ust-kontroller">
+            <button id="dilBtn" class="kontrol-btn" type="button">EN</button>
+            <button id="temaBtn" class="kontrol-btn" type="button">🌙 Koyu</button>
+        </div>
+    </header>
+
+    <!-- 3'lü Özet Kartları -->
+    <section class="ozet-kartlari">
+        <div class="kart bakiye-karti">
+            <span id="etiketBakiye" class="kart-etiket">Net Bakiye</span>
+            <strong id="netBakiye" class="kart-deger">₺0,00</strong>
+        </div>
+        <div class="kart gelir-karti">
+            <span id="etiketGelir" class="kart-etiket">Toplam Gelir</span>
+            <strong id="toplamGelir" class="kart-deger">₺0,00</strong>
+        </div>
+        <div class="kart gider-karti">
+            <span id="etiketGider" class="kart-etiket">Toplam Gider</span>
+            <strong id="toplamGider" class="kart-deger">₺0,00</strong>
+        </div>
+    </section>
+
+    <!-- Ana İçerik: Sol Form / Sağ İşlem Geçmişi -->
+    <main class="ana-izgara">
+        <!-- Yeni İşlem Ekleme Formu -->
+        <section class="panel">
+            <h2 id="formBaslik">Yeni İşlem Ekle</h2>
+            <div class="form-grubu">
+                <label id="etiketAciklama" for="aciklamaInput">Açıklama</label>
+                <input id="aciklamaInput" type="text" placeholder="Örn: Market alışverişi, Maaş...">
+            </div>
+
+            <div class="form-ikili">
+                <div class="form-grubu">
+                    <label id="etiketTutar" for="tutarInput">Tutar</label>
+                    <input id="tutarInput" type="number" min="1" step="0.01" placeholder="0.00">
+                </div>
+                <div class="form-grubu">
+                    <label id="etiketTur" for="turSecimi">İşlem Türü</label>
+                    <select id="turSecimi">
+                        <option id="secenekGider" value="gider">Gider (-)</option>
+                        <option id="secenekGelir" value="gelir">Gelir (+)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-grubu">
+                <label id="etiketKategori" for="kategoriSecimi">Kategori</label>
+                <select id="kategoriSecimi">
+                    <option value="market">Market & Gıda</option>
+                    <option value="fatura">Faturalar</option>
+                    <option value="ulasim">Ulaşım</option>
+                    <option value="eglence">Eğlence</option>
+                    <option value="maas">Maaş & Ek Gelir</option>
+                    <option value="diger">Diğer</option>
+                </select>
+            </div>
+
+            <button id="islemEkleBtn" class="ana-buton" type="button">İşlemi Kaydet</button>
+        </section>
+
+        <!-- İşlem Listesi ve Filtre -->
+        <section class="panel">
+            <div class="liste-ust">
+                <h2 id="listeBaslik">Son İşlemler</h2>
+                <select id="filtreSecimi" class="mini-secim">
+                    <option id="filtreHepsi" value="hepsi">Tüm İşlemler</option>
+                    <option id="filtreGelir" value="gelir">Sadece Gelirler</option>
+                    <option id="filtreGider" value="gider">Sadece Giderler</option>
+                </select>
+            </div>
+
+            <ul id="islemListesi" class="islem-listesi">
+                <!-- İşlemler JavaScript ile buraya çizilecek -->
+            </ul>
+        </section>
+    </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
