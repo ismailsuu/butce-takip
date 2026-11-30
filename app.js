@@ -4,6 +4,7 @@ const turSecimi = document.getElementById("turSecimi");
 const kategoriSecimi = document.getElementById("kategoriSecimi");
 const islemEkleBtn = document.getElementById("islemEkleBtn");
 const filtreSecimi = document.getElementById("filtreSecimi");
+const tumunuSilBtn = document.getElementById("tumunuSilBtn");
 const islemListesi = document.getElementById("islemListesi");
 
 const netBakiyeEl = document.getElementById("netBakiye");
@@ -33,6 +34,8 @@ const ceviriler = {
         filtreHepsi: "Tüm İşlemler",
         filtreGelir: "Sadece Gelirler",
         filtreGider: "Sadece Giderler",
+        tumunuSil: "Tümünü Sil",
+        silmeOnay: "Tüm işlemler kalıcı olarak silinsin mi?",
         bosListe: "Henüz kayıtlı işlem yok.",
         sil: "Sil",
         koyuBtn: "🌙 Koyu",
@@ -65,6 +68,8 @@ const ceviriler = {
         filtreHepsi: "All Transactions",
         filtreGelir: "Income Only",
         filtreGider: "Expenses Only",
+        tumunuSil: "Clear All",
+        silmeOnay: "Delete all transactions permanently?",
         bosListe: "No transactions recorded yet.",
         sil: "Delete",
         koyuBtn: "🌙 Dark",
@@ -80,11 +85,12 @@ const ceviriler = {
     }
 };
 
-let aktifDil = localStorage.getItem("butce_dil") || "tr";
 const sistemKoyuMu =
     window.matchMedia &&
     window.matchMedia("(prefers-color-scheme: dark)").matches;
 const kayitliTema = localStorage.getItem("butce_tema");
+
+let aktifDil = localStorage.getItem("butce_dil") || "tr";
 let aktifTema = kayitliTema || (sistemKoyuMu ? "koyu" : "acik");
 let islemler = JSON.parse(localStorage.getItem("butce_islemler")) || [];
 
@@ -136,8 +142,8 @@ function dilUygula() {
     document.getElementById("filtreHepsi").textContent = sozluk.filtreHepsi;
     document.getElementById("filtreGelir").textContent = sozluk.filtreGelir;
     document.getElementById("filtreGider").textContent = sozluk.filtreGider;
+    tumunuSilBtn.textContent = sozluk.tumunuSil;
 
-    // Kategori seçeneklerinin metinlerini güncelle
     for (let i = 0; i < kategoriSecimi.options.length; i += 1) {
         const opt = kategoriSecimi.options[i];
         opt.textContent = sozluk.kategoriler[opt.value];
@@ -267,6 +273,18 @@ tutarInput.addEventListener("keydown", (event) => {
 
 filtreSecimi.addEventListener("change", listeyiCiz);
 
+tumunuSilBtn.addEventListener("click", () => {
+    if (islemler.length === 0) return;
+
+    const sozluk = ceviriler[aktifDil];
+    const onay = window.confirm(sozluk.silmeOnay);
+    if (!onay) return;
+
+    islemler = [];
+    verileriKaydet();
+    listeyiCiz();
+});
+
 temaBtn.addEventListener("click", () => {
     aktifTema = aktifTema === "acik" ? "koyu" : "acik";
     temaUygula();
@@ -276,6 +294,7 @@ dilBtn.addEventListener("click", () => {
     aktifDil = aktifDil === "tr" ? "en" : "tr";
     dilUygula();
 });
+
 if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
         navigator.serviceWorker.register("./sw.js").catch((err) => {
