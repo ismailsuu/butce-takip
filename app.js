@@ -81,7 +81,11 @@ const ceviriler = {
 };
 
 let aktifDil = localStorage.getItem("butce_dil") || "tr";
-let aktifTema = localStorage.getItem("butce_tema") || "acik";
+const sistemKoyuMu =
+    window.matchMedia &&
+    window.matchMedia("(prefers-color-scheme: dark)").matches;
+const kayitliTema = localStorage.getItem("butce_tema");
+let aktifTema = kayitliTema || (sistemKoyuMu ? "koyu" : "acik");
 let islemler = JSON.parse(localStorage.getItem("butce_islemler")) || [];
 
 function verileriKaydet() {
@@ -98,6 +102,16 @@ function temaUygula() {
         temaBtn.textContent = sozluk.koyuBtn;
     }
     localStorage.setItem("butce_tema", aktifTema);
+}
+
+if (window.matchMedia) {
+    const medyaSorgusu = window.matchMedia("(prefers-color-scheme: dark)");
+    medyaSorgusu.addEventListener("change", (event) => {
+        if (!localStorage.getItem("butce_tema")) {
+            aktifTema = event.matches ? "koyu" : "acik";
+            temaUygula();
+        }
+    });
 }
 
 function dilUygula() {
